@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - veydris-client-26.2
+      - anarchy-client
   
 permissions:
   contents: read
