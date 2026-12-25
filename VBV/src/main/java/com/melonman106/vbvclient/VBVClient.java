@@ -88,6 +88,7 @@ public final class VBVClient {
             VBVPlayerEsp.tick(client);
             VBVKillAura.tick(client);
             VBVWorldMap.tick();
+            VBVDeathTracker.tick();
         });
     }
 
