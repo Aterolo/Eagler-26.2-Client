@@ -130,6 +130,8 @@ public final class VBVConfigStore {
         VBVMovementFeatures.speed = bool("movement.speed", false);
         VBVMovementFeatures.noFall = bool("movement.noFall", false);
         VBVMovementFeatures.elytraFly = bool("movement.elytraFly", false);
+        VBVMovementFeatures.setElytraHorizontalBoost(decimal("movement.elytraHorizontal", 0.035D, 0.0D, 0.12D));
+        VBVMovementFeatures.setElytraVerticalAssist(decimal("movement.elytraVertical", 0.012D, 0.0D, 0.08D));
         VBVCem.setEnabled(bool("cem.enabled", true));
 
         VBVExtraFeatures.loadSettings(
@@ -201,6 +203,8 @@ public final class VBVConfigStore {
         write("movement.speed", VBVMovementFeatures.speed);
         write("movement.noFall", VBVMovementFeatures.noFall);
         write("movement.elytraFly", VBVMovementFeatures.elytraFly);
+        write("movement.elytraHorizontal", VBVMovementFeatures.elytraHorizontalBoost());
+        write("movement.elytraVertical", VBVMovementFeatures.elytraVerticalAssist());
         write("cem.enabled", VBVCem.isEnabled());
 
         write("gamma.enabled", VBVExtraFeatures.isGammaFeatureEnabled());
