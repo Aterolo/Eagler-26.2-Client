@@ -5,6 +5,7 @@ import java.util.Map;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -38,11 +39,13 @@ public final class AterixClickGuiScreen extends Screen {
     private final Map<String, Button> categoryButtons = new LinkedHashMap<>();
     private String category = "All";
     private long openedAt;
+    private EditBox searchBox;
+    private String searchText = "";
 
     private int panelWidth() { return Math.min(390, Math.max(240, width - 16)); }
     private int moduleRows() { return (MODULES.length + 1) / 2; }
     private int rowPitch() { return Math.max(22, Math.min(31, (height - 105) / Math.max(1, moduleRows()))); }
-    private int panelHeight() { return 54 + moduleRows() * rowPitch() + 35; }
+    private int panelHeight() { return 80 + moduleRows() * rowPitch() + 35; }
     private int panelTop() { return Math.max(8, (height - panelHeight()) / 2); }
 
     public AterixClickGuiScreen() {
@@ -73,6 +76,14 @@ public final class AterixClickGuiScreen extends Screen {
             addRenderableWidget(tab);
         }
 
+        searchBox = new EditBox(font, left + 12, top + 54, panelWidth - 24, 18, Component.literal("Search modules"));
+        searchBox.setValue(searchText);
+        searchBox.setResponder(value -> {
+            searchText = value;
+            refreshButtons();
+        });
+        addRenderableWidget(searchBox);
+
         moduleButtons.clear();
         int gap = 8;
         int buttonWidth = (panelWidth - 32 - gap) / 2;
@@ -83,7 +94,7 @@ public final class AterixClickGuiScreen extends Screen {
                 toggle(id);
                 b.setMessage(Component.literal(moduleLabel(id, module[1])));
             }).bounds(left + 12 + (row % 2) * (buttonWidth + gap),
-                      top + 54 + (row / 2) * pitch, buttonWidth, buttonHeight).build();
+                      top + 80 + (row / 2) * pitch, buttonWidth, buttonHeight).build();
             moduleButtons.put(id, button);
             addRenderableWidget(button);
             row++;
@@ -91,9 +102,9 @@ public final class AterixClickGuiScreen extends Screen {
 
         addRenderableWidget(Button.builder(Component.literal("Elytra Settings"), b ->
             VBVNav.open(new AterixElytraConfigScreen(this)))
-            .bounds(width / 2 - 160, top + 54 + moduleRows() * pitch + 5, 156, 20).build());
+            .bounds(width / 2 - 160, top + 80 + moduleRows() * pitch + 5, 156, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Done  (Right Shift)"), b -> onClose())
-            .bounds(width / 2 + 4, top + 54 + moduleRows() * pitch + 5, 156, 20).build());
+            .bounds(width / 2 + 4, top + 80 + moduleRows() * pitch + 5, 156, 20).build());
         refreshButtons();
     }
 
@@ -106,7 +117,12 @@ public final class AterixClickGuiScreen extends Screen {
             String[] module = MODULES[i];
             Button button = moduleButtons.get(module[0]);
             if (button != null) {
-                button.visible = category.equals("All") || category.equals(module[2]);
+                String query = searchText.trim().toLowerCase(java.util.Locale.ROOT);
+                boolean categoryMatch = category.equals("All") || category.equals(module[2]);
+                boolean textMatch = query.isEmpty()
+                    || module[1].toLowerCase(java.util.Locale.ROOT).contains(query)
+                    || module[0].toLowerCase(java.util.Locale.ROOT).contains(query);
+                button.visible = categoryMatch && textMatch;
                 button.setMessage(Component.literal(moduleLabel(module[0], module[1])));
             }
         }
