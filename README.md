@@ -77,3 +77,19 @@ The native Java compilation uses the Gradle Wrapper from the pinned Eaglercraft 
 - **Skip unrelated tasks:** The workflow explicitly invokes only `:game:processResources` and `:game:compileJava`. It does not invoke the test or Javadoc tasks, so adding `-x test`, `-DskipTests`, or a Javadoc exclusion would not make this step faster.
 
 The standalone TeaVM/WASM and HTML packaging stages are still required for the browser client and are not skipped by these Java-compilation optimisations.
+
+
+## Anarchy client branch
+
+The `anarchy-client` branch extends the native Java client features with:
+
+- Searchable Aterix ClickGUI, opened with Right Shift.
+- ElytraFlight horizontal boost and vertical steering controls, saved in client storage.
+- An Elytra settings screen with selectable boost presets and reset-to-defaults.
+- Automatic death-coordinate waypoints saved into the existing per-world map data.
+- Direct ClickGUI shortcuts to World Map and HUD Editor.
+- Existing client-side Player ESP, Player Radar, KillAura, Auto Sprint, Speed, NoFall, Fullbright and HUD features remain connected to their native tick/render hooks.
+
+Movement/combat behavior remains client-side and subject to server validation. Player ESP and radar only use entities already present in the local client world; they do not reveal server-hidden players. This branch does not claim packet exploits, server-side flight bypasses, or unsupported inventory automation.
+
+Builds are triggered by pushes to `anarchy-client` using the existing Eaglercraft 26.2 u2 GitHub Actions pipeline. A successful compile and browser build are still required before calling this branch release-ready.
