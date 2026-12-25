@@ -26,7 +26,7 @@ jobs:
       - name: Checkout this mod project
         uses: actions/checkout@v4
         with:
-          ref: veydris-client-26.2
+          ref: ${{ github.ref_name }}
           fetch-depth: 1
 
       - name: Checkout known-good Eaglercraft 26.2 u2 workspace
