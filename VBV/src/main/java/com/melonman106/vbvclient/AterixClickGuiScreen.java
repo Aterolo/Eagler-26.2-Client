@@ -89,8 +89,11 @@ public final class AterixClickGuiScreen extends Screen {
             row++;
         }
 
+        addRenderableWidget(Button.builder(Component.literal("Elytra Settings"), b ->
+            VBVNav.open(new AterixElytraConfigScreen(this)))
+            .bounds(width / 2 - 160, top + 54 + moduleRows() * pitch + 5, 156, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Done  (Right Shift)"), b -> onClose())
-            .bounds(width / 2 - 78, top + 54 + moduleRows() * pitch + 5, 156, 20).build());
+            .bounds(width / 2 + 4, top + 54 + moduleRows() * pitch + 5, 156, 20).build());
         refreshButtons();
     }
 
