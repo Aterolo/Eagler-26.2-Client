@@ -44,7 +44,7 @@ public final class AterixClickGuiScreen extends Screen {
 
     private int panelWidth() { return Math.min(390, Math.max(240, width - 16)); }
     private int moduleRows() { return (MODULES.length + 1) / 2; }
-    private int rowPitch() { return Math.max(22, Math.min(31, (height - 105) / Math.max(1, moduleRows()))); }
+    private int rowPitch() { return Math.max(18, Math.min(31, (height - 145) / Math.max(1, moduleRows()))); }
     private int panelHeight() { return 80 + moduleRows() * rowPitch() + 35; }
     private int panelTop() { return Math.max(8, (height - panelHeight()) / 2); }
 
